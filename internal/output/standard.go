@@ -20,6 +20,7 @@ func formatDetailLabel(key string) string {
 	labels := map[string]string{
 		"type":      "              Type",
 		"plist":     "              Plist",
+		"unit":      "              Unit",
 		"triggers":  "              Trigger",
 		"keepalive": "              KeepAlive",
 	}
@@ -256,10 +257,10 @@ func RenderStandard(w io.Writer, r model.Result, colorEnabled bool, verbose bool
 		}
 	}
 
-	// Source details (launchd triggers, plist path, etc.)
+	// Source details (launchd triggers, plist path, systemd unit file, etc.)
 	if len(r.Source.Details) > 0 {
 		// Display in consistent order
-		detailKeys := []string{"type", "plist", "triggers", "keepalive"}
+		detailKeys := []string{"type", "plist", "unit", "triggers", "keepalive"}
 		for _, key := range detailKeys {
 			if val, ok := r.Source.Details[key]; ok {
 				label := formatDetailLabel(key)
